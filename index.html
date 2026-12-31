@@ -206,6 +206,66 @@
     .why-item{padding:18px}
     .window .bar{padding:7px 10px}
   }
+
+  /* plans & pricing */
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+  .plan{
+    position:relative;display:flex;flex-direction:column;
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 22px;box-shadow:var(--shadow);
+  }
+  .plan h3{font-size:1rem;font-weight:600;color:var(--muted)}
+  .price{display:flex;align-items:baseline;gap:8px;margin:10px 0 0}
+  .price b{font-size:clamp(2rem,3.6vw,2.5rem);font-weight:700;line-height:1.1;letter-spacing:-1px}
+  .price span{color:var(--muted);font-size:.9rem}
+  .was{color:var(--muted);font-size:.86rem;margin-top:4px}
+  .was s{color:#b0524a}
+  .plan-note{color:var(--muted);font-size:.9rem;margin-top:10px}
+  .plan.featured{border-color:#bcd6e8;box-shadow:0 26px 52px -32px rgba(15,111,168,.6)}
+  .plan .tag{
+    position:absolute;top:-12px;inset-inline-start:22px;
+    background:var(--accent);color:#fff;font-size:.74rem;font-weight:600;
+    padding:3px 12px;border-radius:999px;box-shadow:0 8px 18px -12px rgba(15,111,168,.9);
+  }
+  .promo{
+    margin-top:20px;display:flex;gap:10px;align-items:flex-start;
+    background:var(--accent-soft);border:1px solid #cfe4f3;border-radius:14px;
+    padding:14px 18px;font-size:.92rem;color:var(--accent-2);
+  }
+  .promo svg{width:18px;height:18px;flex:0 0 auto;margin-top:5px}
+  .cmp-wrap{
+    margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);overflow-x:auto;
+  }
+  table.cmp{width:100%;min-width:480px;border-collapse:collapse;font-size:.92rem}
+  table.cmp th,table.cmp td{padding:13px 16px;text-align:start;border-bottom:1px solid var(--line)}
+  table.cmp thead th{background:#fbfdff;color:var(--ink-2);font-weight:600;font-size:.87rem}
+  table.cmp tbody th{font-weight:500;color:var(--muted)}
+  table.cmp tbody tr:last-child th,table.cmp tbody tr:last-child td{border-bottom:0}
+  table.cmp td{font-variant-numeric:tabular-nums;color:var(--ink-2)}
+  table.cmp .best{color:var(--accent-2);font-weight:600}
+  table.cmp .tick{color:#22a06b;font-weight:600}
+  .dl{
+    margin-top:22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:space-between;
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 22px;box-shadow:var(--shadow);
+  }
+  .dl-copy h3{margin-bottom:4px}
+  .dl-copy p{color:var(--muted);font-size:.88rem}
+  .dl .btn[aria-disabled="true"]{background:#e3eaf2;color:#5d6d81;box-shadow:none;cursor:not-allowed}
+  .dl .btn[aria-disabled="true"]:hover{background:#e3eaf2;transform:none}
+
+  @media (max-width:960px){
+    .plans{grid-template-columns:1fr}
+  }
+  @media (max-width:600px){
+    .plan{padding:22px 18px}
+    .dl{padding:18px}
+    .dl .btn{width:100%;justify-content:center}
+    table.cmp{min-width:0;font-size:.82rem}
+    table.cmp th,table.cmp td{padding:10px 9px}
+    table.cmp thead th{font-size:.79rem}
+  }
 </style>
 </head>
 <body id="top">
@@ -221,6 +281,7 @@
     <nav class="nav-links">
       <a href="#features">المميزات</a>
       <a href="#screens">الشاشات</a>
+      <a href="#plans">الخطط</a>
       <a href="#why">ليه كاشير</a>
       <a href="#contact">التواصل</a>
     </nav>
@@ -405,6 +466,97 @@
     </div>
   </section>
 
+
+  <section id="plans">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">الخطط والأسعار</div>
+        <h2>اختار مدة الاشتراك اللي تناسبك</h2>
+        <p>كل الخطط فيها النظام كامل بنفس المميزات. الفرق في المدة والسعر بس.</p>
+      </div>
+
+      <div class="plans">
+        <article class="plan">
+          <h3>شهري</h3>
+          <div class="price"><b>150</b><span>جنيه / شهر</span></div>
+          <p class="plan-note">أقل التزام. بتدفع شهر وتكمّل لو حبيت.</p>
+        </article>
+
+        <article class="plan">
+          <h3>نص سنوي</h3>
+          <div class="price"><b>900</b><span>جنيه / 6 شهور</span></div>
+          <p class="plan-note">بتدفع مرة كل ست شهور، ومعدل الشهر 150 جنيه.</p>
+        </article>
+
+        <article class="plan featured">
+          <span class="tag">الأوفر</span>
+          <h3>سنوي</h3>
+          <div class="price"><b>1500</b><span>جنيه / سنة</span></div>
+          <div class="was">بدل <s>1800</s> جنيه</div>
+          <p class="plan-note">توفير 300 جنيه في السنة، ومعدل الشهر 125 جنيه.</p>
+        </article>
+      </div>
+
+      <div class="promo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3a2.5 2.5 0 0 0 0 6v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3a2.5 2.5 0 0 0 0-6z"/><path d="M12 7v10"/></svg>
+        <div><b>برومو الشهر:</b> كل شهر بينزل برومو بخصم على التجديد، والبرومو بيتغيّر كل شهر — تابعنا تعرف برومو الشهر الحالي.</div>
+      </div>
+
+      <div class="cmp-wrap">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th scope="col">المقارنة</th>
+              <th scope="col">شهري</th>
+              <th scope="col">نص سنوي</th>
+              <th scope="col">سنوي</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">مدة الاشتراك</th>
+              <td>شهر</td>
+              <td>6 شهور</td>
+              <td>12 شهر</td>
+            </tr>
+            <tr>
+              <th scope="row">الإجمالي</th>
+              <td>150 جنيه</td>
+              <td>900 جنيه</td>
+              <td class="best">1500 جنيه</td>
+            </tr>
+            <tr>
+              <th scope="row">معدل الشهر</th>
+              <td>150 جنيه</td>
+              <td>150 جنيه</td>
+              <td class="best">125 جنيه</td>
+            </tr>
+            <tr>
+              <th scope="row">التوفير</th>
+              <td>—</td>
+              <td>—</td>
+              <td class="best">300 جنيه</td>
+            </tr>
+            <tr>
+              <th scope="row">كل مميزات النظام</th>
+              <td class="tick">✓</td>
+              <td class="tick">✓</td>
+              <td class="tick">✓</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="dl" id="download">
+        <div class="dl-copy">
+          <h3>تحميل نسخة ويندوز</h3>
+          <p>ويندوز 10 أو 11 · حجم الملف: <span id="dl-size">هيتحدد مع النسخة النهائية</span></p>
+        </div>
+        <a class="btn" id="dl-btn" href="#download" aria-disabled="true" rel="noopener">تحميل نسخة ويندوز</a>
+      </div>
+    </div>
+  </section>
+
   <section class="contact" id="contact">
     <div class="wrap">
       <div class="contact-card">
@@ -434,5 +586,39 @@
   </div>
 </footer>
 
+
+<script>
+  /* ============================================================
+     إعدادات الموقع — عدّل من هنا وبس
+     ------------------------------------------------------------
+     downloadUrl : لينك ملف التثبيت المباشر (GitHub Release asset).
+                   شكله كده:
+                   https://github.com/0x15b3f/cashier-pos-site/releases/latest/download/CashierSetup.exe
+     fileSize    : حجم الملف زي ما تحب يظهر، مثال "65 ميجا". سيبه فاضي
+                   وهيظهر "هيتحدد مع النسخة النهائية".
+     ============================================================ */
+  var SITE_CONFIG = {
+    downloadUrl: "https://gofile.io/d/TjKq0sb3",
+    fileSize: "152.2 ميجا"
+  };
+
+  (function () {
+    var btn = document.getElementById("dl-btn");
+    var size = document.getElementById("dl-size");
+    if (!btn || !size) return;
+
+    if (SITE_CONFIG.fileSize) size.textContent = SITE_CONFIG.fileSize;
+
+    if (SITE_CONFIG.downloadUrl) {
+      btn.href = SITE_CONFIG.downloadUrl;
+      btn.removeAttribute("aria-disabled");
+      btn.setAttribute("target", "_blank");
+    } else {
+      btn.href = "#download";
+      btn.setAttribute("aria-disabled", "true");
+      btn.addEventListener("click", function (e) { e.preventDefault(); });
+    }
+  })();
+</script>
 </body>
 </html>
